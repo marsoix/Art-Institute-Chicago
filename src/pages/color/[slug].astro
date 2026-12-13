@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArtworkCard from '../../components/ArtworkCard.astro';
+import AmazonCard from '../../components/AmazonCard.astro';
+import {
+  colorGroups,
+  iiif,
+  collectionSchema,
+  breadcrumbSchema,
+  formatNumber,
+  type Artwork,
+  type Palette
+} from '../../lib/archive';
+
+export function getStaticPaths() {
+  return colorGroups.map(({ palette, works }) => ({
+    params: { slug: palette.slug },
+    props: { palette, works }
+  }));
+}
+
+interface Props {
+  palette: Palette;
+  works: Artwork[];
+}
+const { palette, works } = Astro.props;
+const path = `/color/${palette.slug}/`;
+const title = `Best ${palette.label} Public Domain Artworks for Wall Prints`;
+const description = `${palette.blurb} Browse ${works.length} public domain ${palette.label.toLowerCase()} artworks from the Art Institute of Chicago, with high-resolution CC0 downloads, print-and-frame ideas and museum metadata.`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Colors', href: '/colors/' },
+  { label: palette.label }
+];
+const featured = works[0];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  image={iiif(featured.image_id, 1686)}
+  schemas={[
+    collectionSchema({ name: title, description, path, works, about: `${palette.label} public domain art` }),
+    breadcrumbSchema(crumbs)
+  ]}
+>
+  <div class="wrap py-8 sm:py-10">
+    <Breadcrumbs items={crumbs} />
+    <header class="mt-6 border-b border-line pb-7">
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="h-14 w-14 rounded-full border border-black/10" style={`background:${palette.hex}`}></span>
+        <div>
+          <p class="eyebrow">Interior color collection</p>
+          <h1 class="display mt-1 text-[clamp(2.6rem,5.4vw,4.8rem)] text-ink">{palette.label} artworks for wall prints.</h1>
+        </div>
+      </div>
+      <p class="mt-4 max-w-3xl text-[13px] leading-relaxed text-stone">{palette.intro}</p>
+      <div class="mt-4 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-stone">
+        <span class="chip">{formatNumber(works.length)} works</span>
+        <span class="chip">{palette.mood}</span>
+        <span class="chip">{palette.hex}</span>
+        <span class="chip">CC0 public domain</span>
+      </div>
+    </header>
+
+    <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_320px] lg:items-start">
+      <div class="grid grid-cols-2 items-start gap-4 md:grid-cols-3">
+        {works.map((artwork, index) => <ArtworkCard artwork={artwork} eager={index < 3} />)}
+      </div>
+      <div class="lg:sticky lg:top-6">
+        <AmazonCard
+          artwork={featured}
+          context={`Featured: ${featured.title} by ${featured.artist_title ?? 'an unknown artist'}. A ${featured.thumbnail.width >= featured.thumbnail.height ? 'landscape' : 'portrait'} format to anchor your ${palette.label.toLowerCase()} wall.`}
+        />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

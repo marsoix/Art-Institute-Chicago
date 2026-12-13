@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbSchema } from '../lib/archive';
+import { SITE } from '../lib/site';
+
+const title = 'Privacy, Cookies & Affiliate Disclosures — Art Institute of Chicago .online';
+const description = 'Privacy policy for the independent Art Institute of Chicago public domain archive: no accounts, no analytics, no tracking cookies. Includes Amazon Associates and third-party service disclosures.';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy' }
+];
+const privacySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: `${SITE.url}/privacy/`,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  dateModified: '2026-12-14'
+};
+---
+<BaseLayout title={title} description={description} schemas={[privacySchema, breadcrumbSchema(crumbs)]}>
+  <div class="wrap py-8 sm:py-10">
+    <Breadcrumbs items={crumbs} />
+    <header class="mt-6 max-w-3xl border-b border-line pb-7">
+      <p class="eyebrow">Privacy & disclosures</p>
+      <h1 class="display mt-3 text-[clamp(2.6rem,5.4vw,4.8rem)] text-ink">Plain-language privacy.</h1>
+      <p class="mt-4 text-[13px] leading-relaxed text-stone">Last updated December 14, 2026. This is a static archive: no accounts, no analytics and no tracking cookies are set by this site.</p>
+    </header>
+
+    <div class="prose-gallery mt-8">
+      <h2>What this site collects</h2>
+      <p>
+        Nothing directly. There are no forms, comments, accounts, newsletters or payment flows. Search and filters run entirely in your
+        browser; the query is stored in the page URL so you can share it, not on a server. This site does not use analytics or advertising
+        pixels.
+      </p>
+      <p>
+        The site is hosted on a static hosting provider, which may keep standard server logs (IP address, browser type, requested page,
+        timestamp) for security and operational purposes. Those logs are controlled by the hosting provider, not by this archive.
+      </p>
+
+      <h2>Third-party requests</h2>
+      <ul>
+        <li><strong>Google Fonts</strong> serves Cormorant Garamond and Inter. Your browser sends your IP address and user agent to Google when fetching the fonts.</li>
+        <li><strong>Art Institute of Chicago IIIF</strong> serves every artwork image from www.artic.edu. The museum's own privacy terms apply to those requests.</li>
+        <li><strong>Amazon</strong> receives a request only when you click a sponsored link. Amazon may set cookies on its own site, governed by Amazon's privacy notice.</li>
+        <li><strong>GitHub</strong> is linked for source code and corrections; it is not loaded unless you click through.</li>
+      </ul>
+
+      <h2>Cookies and local storage</h2>
+      <p>
+        This site sets no cookies and uses no local storage. Your browser may keep the search URL in its history. Third parties such as
+        Amazon or Google may set their own cookies after you follow a link, under their own policies.
+      </p>
+
+      <h2>Amazon Associates disclosure</h2>
+      <p>
+        This site participates in the Amazon Services LLC Associates Program. Links to Amazon on artwork and color pages use the affiliate
+        tag <strong>lizardbros-20</strong>. As an Amazon Associate, we earn from qualifying purchases. The price you pay is unchanged.
+        Affiliate links are marked “Sponsored” and carry <span class="text-ink">rel="nofollow sponsored noopener"</span>. No artwork is sold
+        through this archive; the links point to frames, paper and artist monographs.
+      </p>
+
+      <h2>Copyright, CC0 and takedowns</h2>
+      <p>
+        The artwork images and metadata come from the Art Institute of Chicago's Open Access program, which releases public domain material
+        under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. This archive claims no
+        ownership over them. If you believe a work is not public domain or that a record is incorrect, please open an issue in the
+        <a href="https://github.com/marsoix/Art-Institute-Chicago" target="_blank" rel="noopener">GitHub repository</a> and it will be reviewed.
+      </p>
+
+      <h2>Children and international visitors</h2>
+      <p>
+        This is a general-audience educational archive with no accounts or user submissions. It does not knowingly collect personal
+        information from anyone, including children. Because it has no backend, there is no data transfer of user content to another country.
+      </p>
+
+      <h2>Non-affiliation</h2>
+      <p>{SITE.disclaimer}</p>
+
+      <h2>Contact</h2>
+      <p>
+        For privacy questions or corrections, use the issue tracker at
+        <a href="https://github.com/marsoix/Art-Institute-Chicago" target="_blank" rel="noopener">github.com/marsoix/Art-Institute-Chicago</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

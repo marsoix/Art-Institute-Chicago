@@ -1,0 +1,29 @@
+---
+import { artworkPath, iiif, imageHeight, type Artwork } from '../lib/archive';
+
+interface Props {
+  artwork: Artwork;
+  eager?: boolean;
+}
+const { artwork, eager = false } = Astro.props;
+const width = 400;
+const height = imageHeight(artwork, width);
+const meta = [artwork.artist_title ?? 'Unknown artist', artwork.date_display].filter(Boolean).join(' · ');
+---
+<article class="work-card">
+  <a href={artworkPath(artwork)} class="work-card-image">
+    <img
+      src={iiif(artwork.image_id, width)}
+      width={width}
+      height={height}
+      alt={artwork.title}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      class="work-card-img"
+    />
+  </a>
+  <div class="work-card-body">
+    <h3 class="work-card-title"><a href={artworkPath(artwork)}>{artwork.title}</a></h3>
+    <p class="work-card-meta">{meta}</p>
+  </div>
+</article>

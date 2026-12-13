@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AmazonCard from '../../components/AmazonCard.astro';
+import {
+  artworks,
+  artworkSlug,
+  artworkPath,
+  artistBySlug,
+  artistSlug,
+  styleSlug,
+  relatedByArtist,
+  relatedByStyle,
+  iiif,
+  imageHeight,
+  hslToHex,
+  paletteOfArtwork,
+  colorBySlug,
+  artworkSeoTitle,
+  artworkDescription,
+  artworkSchema,
+  breadcrumbSchema,
+  truncate,
+  type Artwork
+} from '../../lib/archive';
+
+export function getStaticPaths() {
+  return artworks.map((artwork) => ({
+    params: { slug: artworkSlug(artwork) },
+    props: { artwork }
+  }));
+}
+
+interface Props {
+  artwork: Artwork;
+}
+const { artwork } = Astro.props;
+
+const artistGroup = artwork.artist_title
+  ? artistBySlug.get(artistSlug(artwork.artist_title, artwork.artist_id))
+  : undefined;
+const artistHref = artistGroup ? `/artist/${artistGroup.slug}/` : null;
+const styleHref = artwork.style_title ? `/style/${styleSlug(artwork.style_title)}/` : null;
+const palette = paletteOfArtwork(artwork);
+const colorHex = artwork.color ? hslToHex(artwork.color) : '#E7E5E4';
+const detailWidth = 843;
+const detailHeight = imageHeight(artwork, detailWidth);
+const related: Artwork[] = [];
+for (const work of [...relatedByArtist(artwork, 3), ...relatedByStyle(artwork, 3)]) {
+  if (related.length < 4 && !related.some((entry) => entry.id === work.id)) related.push(work);
+}
+if (related.length < 2) {
+  for (const work of colorBySlug.get(palette.slug)?.works ?? []) {
+    if (related.length >= 2) break;
+    if (work.id !== artwork.id && !related.some((entry) => entry.id === work.id)) related.push(work);
+  }
+}
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: truncate(artwork.title, 58) }
+];
+
+const metaRows = [
+  { label: 'Artist', value: [artwork.artist_title ?? 'Unknown artist', artwork.date_display].filter(Boolean).join(' · '), href: artistHref },
+  { label: 'Medium', value: [artwork.medium_display, artwork.dimensions].filter(Boolean).join(' · ') },
+  { label: 'Collection', value: [artwork.place_of_origin, artwork.department_title, artwork.style_title, artwork.classification_title].filter(Boolean).join(' · ') },
+  { label: 'Credit line', value: artwork.credit_line }
+].filter((row) => row.value);
+---
+<BaseLayout
+  title={artworkSeoTitle(artwork)}
+  description={artworkDescription(artwork)}
+  image={iiif(artwork.image_id, 1686)}
+  type="article"
+  schemas={[artworkSchema(artwork), breadcrumbSchema(crumbs)]}
+>
+  <article class="wrap py-7 sm:py-9">
+    <Breadcrumbs items={crumbs} />
+
+    <div class="mt-5 grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
+      <div>
+        <figure class="art-figure">
+          <a href={iiif(artwork.image_id, 'full')} target="_blank" rel="noopener" class="block bg-[#F3F0EA]">
+            <img
+              src={iiif(artwork.image_id, detailWidth)}
+              width={detailWidth}
+              height={detailHeight}
+              alt={artwork.thumbnail.alt_text ?? artwork.title}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="h-auto w-full object-contain"
+              style={`aspect-ratio:${detailWidth}/${detailHeight}`}
+            />
+          </a>
+        </figure>
+        <div class="art-actions">
+          <a href={iiif(artwork.image_id, 1686)} target="_blank" rel="noopener" class="btn-solid">High-res JPG · 1686 px</a>
+          <a href={iiif(artwork.image_id, 'full')} target="_blank" rel="noopener" class="btn-line">Full-size JPG</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow">Public domain · CC0</p>
+        <h1 class="art-title">{artwork.title}</h1>
+        <p class="art-byline">
+          {artwork.artist_title ? (
+            artistHref ? <a href={artistHref}>{artwork.artist_title}</a> : <span class="text-ink">{artwork.artist_title}</span>
+          ) : <span>Unknown artist</span>}
+          {artwork.date_display && <><span class="sep"> · </span>{artwork.date_display}</>}
+          {artwork.style_title && <><span class="sep"> · </span><a href={styleHref ?? '/styles/'}>{artwork.style_title}</a></>}
+        </p>
+
+        <div class="mt-4 flex items-center gap-3 border border-line bg-frame p-2.5">
+          <span class="art-color-swatch" style={`background:${colorHex}`}></span>
+          <div class="min-w-0">
+            <p class="art-color-label">Dominant color · {palette.label}</p>
+            <p class="art-color-value">{artwork.color ? `${artwork.color.h}° · ${artwork.color.s}% · ${artwork.color.l}%` : 'Neutral'}</p>
+            <a href={`/color/${palette.slug}/`} class="art-color-link">Shop this palette →</a>
+          </div>
+        </div>
+
+        <table class="meta-table mt-5">
+          <tbody>
+            {metaRows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td>
+                  {row.href
+                    ? <a href={row.href} target={row.href.startsWith('http') ? '_blank' : undefined} rel={row.href.startsWith('http') ? 'noopener' : undefined} class="underline decoration-line underline-offset-4 hover:text-terracotta">{row.value}</a>
+                    : row.value}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="mt-3 text-[9px] text-stone">License: <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" class="text-terracotta hover:underline">CC0 1.0 Public Domain</a> · Image via Art Institute of Chicago IIIF</p>
+
+        <div class="mt-5">
+          <AmazonCard artwork={artwork} />
+        </div>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="related-block">
+        <h2 class="related-heading">Related artworks</h2>
+        <ul class="related-list">
+          {related.slice(0, 2).map((work) => (
+            <li><a href={artworkPath(work)} class="related-link"><span class="related-title">{work.title}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import { amazonUrl, type Artwork } from '../lib/archive';
+
+interface Props {
+  artwork: Artwork;
+  heading?: string;
+  context?: string;
+}
+const { artwork, heading = 'Print & Frame This Artwork at Home', context } = Astro.props;
+const orientation = artwork.thumbnail.width >= artwork.thumbnail.height ? 'landscape' : 'portrait';
+const artist = artwork.artist_title ?? 'Public domain art';
+const links = [
+  { label: `Museum-style ${orientation} frame`, query: `museum style ${orientation} picture frame ${orientation === 'landscape' ? 'wide' : 'tall'} wood black` },
+  { label: 'Archival matte paper', query: 'archival matte fine art inkjet paper' },
+  { label: `${artist} monograph`, query: `${artist} art monograph book` }
+];
+---
+<aside class="shop-card">
+  <h2 class="shop-title">{heading}</h2>
+  {context && <p class="shop-copy">{context}</p>}
+  <ul class="shop-list">
+    {links.map((link) => (
+      <li><a href={amazonUrl(link.query)} rel="nofollow sponsored noopener" target="_blank" class="shop-link">{link.label}</a></li>
+    ))}
+  </ul>
+  <p class="shop-fine">Amazon Associate links (lizardbros-20); we earn from qualifying purchases.</p>
+</aside>

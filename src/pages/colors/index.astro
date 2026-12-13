@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { colorGroups, formatNumber, breadcrumbSchema } from '../../lib/archive';
+import { SITE } from '../../lib/site';
+
+const title = 'Public Domain Art by Color — Interior Design Palettes';
+const description = 'Six curated color collections of public domain art for wall prints: blue, green, gold and yellow, red and terracotta, earth neutrals, and monochrome. Free CC0 downloads from the Art Institute of Chicago.';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Colors' }
+];
+const colorSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: `${SITE.url}/colors/`,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: colorGroups.length,
+    itemListElement: colorGroups.map(({ palette, works }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: `${palette.label} public domain artworks`,
+      url: `${SITE.url}/color/${palette.slug}/`,
+      description: `${works.length} works · ${palette.blurb}`
+    }))
+  }
+};
+---
+<BaseLayout title={title} description={description} schemas={[colorSchema, breadcrumbSchema(crumbs)]}>
+  <div class="wrap py-8 sm:py-10">
+    <Breadcrumbs items={crumbs} />
+    <header class="mt-6 max-w-3xl border-b border-line pb-7">
+      <p class="eyebrow">Color directory</p>
+      <h1 class="display mt-3 text-[clamp(2.6rem,5.4vw,4.8rem)] text-ink">Build a wall by color.</h1>
+      <p class="mt-3 text-[13px] leading-relaxed text-stone">
+        The museum record includes a dominant HSL color for each artwork. We map those values into six interior-design palettes, then gather every matching public domain work into a printable collection.
+      </p>
+    </header>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {colorGroups.map(({ palette, works }) => (
+        <a href={`/color/${palette.slug}/`} class="group border border-line bg-frame p-5 transition-colors hover:border-stone/50">
+          <div class="flex items-center gap-4">
+            <span class="h-14 w-14 shrink-0 rounded-full border border-black/10" style={`background:${palette.hex}`}></span>
+            <div>
+              <h2 class="font-serif text-2xl leading-tight text-ink group-hover:text-terracotta">{palette.label}</h2>
+              <p class="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-stone">{formatNumber(works.length)} works · wall prints</p>
+            </div>
+          </div>
+          <p class="mt-4 text-[12px] leading-relaxed text-stone">{palette.blurb}</p>
+          <span class="mt-3 inline-block text-[10px] font-medium uppercase tracking-[0.12em] text-terracotta">View collection →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

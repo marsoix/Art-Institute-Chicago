@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gallery: #FAF9F6;
+  --color-frame: #FFFFFF;
+  --color-ink: #111827;
+  --color-stone: #57534E;
+  --color-line: #E7E5E4;
+  --color-terracotta: #9A3412;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-gallery);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-terracotta);
+    color: #fff;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-terracotta;
+  }
+  .display {
+    @apply font-serif font-medium leading-[1.02] tracking-[-0.02em];
+  }
+  .lede {
+    @apply text-base leading-relaxed text-stone sm:text-lg;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-frame px-3 py-1 text-[11px] font-medium text-stone;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
+  }
+  .btn-solid {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-terracotta;
+  }
+  .btn-line {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-frame px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink;
+  }
+  .frame-card {
+    @apply border border-line bg-frame;
+  }
+  .meta-table {
+    @apply w-full border-collapse text-sm;
+  }
+  .meta-table th {
+    @apply w-40 border-b border-line py-3 pr-4 text-left align-top font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-stone;
+  }
+  .meta-table td {
+    @apply border-b border-line py-3 align-top text-[13px] leading-relaxed text-ink;
+  }
+  .prose-gallery {
+    @apply max-w-3xl text-[15px] leading-7 text-stone;
+  }
+  .prose-gallery h2 {
+    @apply mt-12 mb-3 font-serif text-3xl font-medium text-ink;
+  }
+  .prose-gallery h3 {
+    @apply mt-8 mb-2 font-serif text-2xl font-medium text-ink;
+  }
+  .prose-gallery p {
+    @apply my-4;
+  }
+  .prose-gallery ul {
+    @apply my-4 list-disc space-y-2 pl-5;
+  }
+  .prose-gallery a {
+    @apply text-terracotta underline decoration-line underline-offset-4 hover:decoration-terracotta;
+  }
+  .prose-gallery strong {
+    @apply font-semibold text-ink;
+  }
+  .card-title {
+    @apply font-serif text-[19px] leading-tight text-ink;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .swatch {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-frame px-3 py-1.5 text-[11px] font-medium text-stone transition-colors hover:border-stone/50;
+  }
+  .swatch[data-active="true"] {
+    @apply border-ink bg-ink text-white;
+  }
+  .swatch-dot {
+    @apply h-2.5 w-2.5 rounded-full border border-black/10;
+  }
+  .site-header {
+    @apply border-b border-line bg-gallery;
+  }
+  .site-header-inner {
+    @apply mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-3.5 sm:px-8;
+  }
+  .wordmark {
+    @apply inline-flex items-baseline gap-1.5 font-serif text-[22px] font-semibold leading-none tracking-tight text-ink transition-colors hover:text-terracotta;
+  }
+  .wordmark-domain {
+    @apply font-sans text-[9px] font-medium uppercase tracking-[0.18em] text-terracotta;
+  }
+  .site-nav {
+    @apply flex flex-wrap items-center gap-x-5 gap-y-1;
+  }
+  .nav-link {
+    @apply font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-stone transition-colors hover:text-terracotta;
+  }
+  .disclaimer-bar {
+    @apply border-t border-line py-2 text-[10px] leading-relaxed text-stone;
+  }
+  .archive-badge {
+    @apply mr-2 inline-flex items-center rounded-full bg-terracotta/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-terracotta;
+  }
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white;
+  }
+  .site-footer {
+    @apply mt-16 border-t border-line bg-frame;
+  }
+  .footer-inner {
+    @apply mx-auto w-full max-w-7xl px-5 py-8 sm:px-8;
+  }
+  .footer-top {
+    @apply flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3;
+  }
+  .footer-brand {
+    @apply font-serif text-xl font-semibold leading-none tracking-tight text-ink;
+  }
+  .footer-links {
+    @apply flex flex-wrap gap-x-4 gap-y-1;
+  }
+  .footer-link {
+    @apply text-[11px] text-stone transition-colors hover:text-terracotta;
+  }
+  .footer-disclaimer {
+    @apply mt-4 max-w-3xl text-[10px] leading-relaxed text-stone;
+  }
+  .footer-fine {
+    @apply mt-3 border-t border-line pt-3 text-[9px] leading-relaxed text-stone;
+  }
+  .shop-card {
+    @apply border border-line bg-frame p-4;
+  }
+  .shop-eyebrow {
+    @apply text-[9px] font-semibold uppercase tracking-[0.16em] text-terracotta;
+  }
+  .shop-title {
+    @apply mt-1.5 font-serif text-[22px] font-medium leading-tight text-ink;
+  }
+  .shop-copy {
+    @apply mt-1.5 text-[11px] leading-relaxed text-stone;
+  }
+  .shop-list {
+    @apply mt-3 divide-y divide-line border-y border-line;
+  }
+  .shop-link {
+    @apply flex items-center justify-between gap-3 py-2;
+  }
+  .shop-label {
+    @apply block text-[11px] font-medium text-ink;
+  }
+  .shop-detail {
+    @apply block text-[9px] text-stone;
+  }
+  .shop-arrow {
+    @apply inline-block text-terracotta transition-transform;
+  }
+  .shop-fine {
+    @apply mt-2 text-[9px] leading-relaxed text-stone;
+  }
+  .related-block {
+    @apply mt-10 border-t border-line pt-6;
+  }
+  .related-grid {
+    @apply grid gap-6 sm:grid-cols-2;
+  }
+  .related-heading {
+    @apply font-serif text-xl text-ink;
+  }
+  .related-list {
+    @apply mt-2 divide-y divide-line border-y border-line;
+  }
+  .related-link {
+    @apply flex items-baseline justify-between gap-3 py-1.5;
+  }
+  .related-title {
+    @apply font-serif text-[15px] leading-tight text-ink;
+  }
+  .related-meta {
+    @apply shrink-0 text-[9px] text-stone;
+  }
+  .crumbs {
+    @apply text-[9px] font-medium uppercase tracking-[0.12em] text-stone;
+  }
+  .crumbs ol {
+    @apply flex flex-wrap items-center gap-x-1.5 gap-y-1;
+  }
+  .crumbs li {
+    @apply flex items-center gap-x-1.5;
+  }
+  .crumbs a {
+    @apply transition-colors hover:text-terracotta;
+  }
+  .crumb-sep {
+    @apply text-line;
+  }
+  .crumb-current {
+    @apply normal-case tracking-normal text-ink;
+  }
+  .art-color {
+    @apply mt-4 flex items-center gap-3 border border-line bg-frame p-2.5;
+  }
+  .art-color-swatch {
+    @apply h-10 w-10 shrink-0 rounded-full border border-black/10;
+  }
+  .art-color-label {
+    @apply text-[9px] font-semibold uppercase tracking-[0.14em] text-stone;
+  }
+  .art-color-value {
+    @apply font-serif text-[17px] leading-tight text-ink;
+  }
+  .art-color-hex {
+    @apply font-sans text-[10px] text-stone;
+  }
+  .art-color-link {
+    @apply text-[10px] text-terracotta hover:underline;
+  }
+  .art-title {
+    @apply mt-2 font-serif text-4xl font-medium leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl;
+  }
+  .art-byline {
+    @apply mt-2 text-[12px] text-stone;
+  }
+  .art-byline a {
+    @apply text-ink underline decoration-line underline-offset-4 hover:text-terracotta;
+  }
+  .art-byline .sep {
+    @apply text-line;
+  }
+  .art-figure {
+    @apply border border-line bg-frame p-2 sm:p-3;
+  }
+  .art-actions {
+    @apply mt-3 flex flex-wrap gap-2;
+  }
+  .work-card {
+    @apply flex h-full flex-col border border-line bg-frame transition-colors hover:border-stone/40;
+  }
+  .work-card-image {
+    @apply block overflow-hidden bg-[#F3F0EA];
+  }
+  .work-card-img {
+    @apply h-auto w-full object-cover transition-transform duration-700 ease-out;
+  }
+  .work-card:hover .work-card-img {
+    @apply scale-[1.02];
+  }
+  .work-card-body {
+    @apply flex flex-1 flex-col gap-1 p-3;
+  }
+  .work-card-title {
+    @apply font-serif text-[16px] leading-tight text-ink;
+  }
+  .work-card-title a:hover {
+    @apply text-terracotta;
+  }
+  .work-card-meta {
+    @apply mt-auto line-clamp-1 pt-1 text-[10px] text-stone;
+  }
+  .work-list {
+    @apply mt-6 divide-y divide-line border-y border-line;
+  }
+  .work-row-link {
+    @apply flex items-center gap-3 py-2;
+  }
+  .work-row-img {
+    @apply h-14 w-14 shrink-0 object-cover;
+  }
+  .work-row-body {
+    @apply min-w-0;
+  }
+  .work-row-title {
+    @apply block truncate font-serif text-[16px] leading-tight text-ink;
+  }
+  .work-row-link:hover .work-row-title {
+    @apply text-terracotta;
+  }
+  .work-row-meta {
+    @apply mt-0.5 block truncate text-[10px] text-stone;
+  }
+
+  .shop-link:hover .shop-label { @apply text-terracotta; }
+  .shop-link:hover .shop-arrow { @apply translate-x-0.5; }
+  .related-link:hover .related-title { @apply text-terracotta; }
+}

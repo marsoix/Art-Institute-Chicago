@@ -1,0 +1,21 @@
+---
+import { artworkPath, iiif, type Artwork } from '../lib/archive';
+
+interface Props {
+  artwork: Artwork;
+  showArtist?: boolean;
+}
+const { artwork, showArtist = true } = Astro.props;
+const thumbWidth = 64;
+const thumbHeight = Math.max(1, Math.round((thumbWidth * artwork.thumbnail.height) / artwork.thumbnail.width));
+const meta = [showArtist ? artwork.artist_title : null, artwork.date_display].filter(Boolean).join(' · ');
+---
+<li class="work-row">
+  <a href={artworkPath(artwork)} class="work-row-link">
+    <img src={iiif(artwork.image_id, 120)} width={thumbWidth} height={thumbHeight} alt="" loading="lazy" decoding="async" class="work-row-img" />
+    <span class="work-row-body">
+      <span class="work-row-title">{artwork.title}</span>
+      <span class="work-row-meta">{meta}</span>
+    </span>
+  </a>
+</li>

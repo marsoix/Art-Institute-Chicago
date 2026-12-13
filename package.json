@@ -1,0 +1,29 @@
+{
+  "name": "artinstituteofchicago.online",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent public domain digital archive of Art Institute of Chicago open access artworks.",
+  "homepage": "https://artinstituteofchicago.online",
+  "license": "CC0-1.0",
+  "scripts": {
+    "fetch-data": "node scripts/fetch-artworks.mjs",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/minify-dist.mjs",
+    "build:raw": "astro build",
+    "verify": "node scripts/verify-dist.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "^7.2.0"
+  }
+}

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found — Art Institute of Chicago .online" description="The page you are looking for is not in the archive. Browse public domain artworks, artists, movements and color palettes instead." noindex>
+  <div class="wrap flex min-h-[55vh] items-center py-16">
+    <div class="max-w-2xl">
+      <p class="eyebrow">404 · Not in the archive</p>
+      <h1 class="display mt-3 text-[clamp(3.4rem,9vw,7rem)] text-ink">This wall is empty.</h1>
+      <p class="lede mt-4">The page you requested does not exist. The collection is still open:</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/" class="btn-solid">Explore 2,500 works</a>
+        <a href="/artists/" class="btn-line">Artists</a>
+        <a href="/styles/" class="btn-line">Movements</a>
+        <a href="/colors/" class="btn-line">Colors</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

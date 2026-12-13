@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { styleGroups, formatNumber, breadcrumbSchema } from '../../lib/archive';
+import { SITE } from '../../lib/site';
+
+const title = 'Movements & Styles in the Public Domain Archive — Open Access Gallery';
+const description = `Browse ${styleGroups.length} movements, cultures and styles represented in the Art Institute of Chicago public domain collection, from Impressionism and Japanese prints to Renaissance and modern photography.`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Movements' }
+];
+const styleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: `${SITE.url}/styles/`,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: styleGroups.length,
+    itemListElement: styleGroups.slice(0, 25).map((group, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: group.name,
+      url: `${SITE.url}/style/${group.slug}/`
+    }))
+  }
+};
+---
+<BaseLayout title={title} description={description} schemas={[styleSchema, breadcrumbSchema(crumbs)]}>
+  <div class="wrap py-8 sm:py-10">
+    <Breadcrumbs items={crumbs} />
+    <header class="mt-6 max-w-3xl border-b border-line pb-7">
+      <p class="eyebrow">Movement index</p>
+      <h1 class="display mt-3 text-[clamp(2.6rem,5.4vw,4.8rem)] text-ink">Movements & styles.</h1>
+      <p class="mt-3 text-[13px] leading-relaxed text-stone">
+        {formatNumber(styleGroups.length)} classifications from the museum record, including art-historical movements, national schools and named cultures. Counts reflect the works in this 2,500-piece public domain archive.
+      </p>
+    </header>
+
+    <div class="mt-7 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      {styleGroups.map((group) => (
+        <a href={`/style/${group.slug}/`} class="group flex items-baseline justify-between gap-4 border-b border-line py-2.5">
+          <span class="font-serif text-[18px] leading-tight text-ink group-hover:text-terracotta">{group.name}</span>
+          <span class="shrink-0 text-[10px] tabular-nums text-stone">{group.works.length}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

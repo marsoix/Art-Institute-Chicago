@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { artworks, artistGroupsWithPages, styleGroups, breadcrumbSchema } from '../lib/archive';
+import { SITE } from '../lib/site';
+
+const title = 'About the Archive & CC0 Printing Guide — Art Institute of Chicago .online';
+const description = 'Learn how this independent public domain archive was built, what CC0 means, how to print museum-quality public domain art legally, and how the Art Institute of Chicago Open Access API is credited.';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About' }
+];
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: title,
+  description,
+  url: `${SITE.url}/about/`,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  about: {
+    '@type': 'Thing',
+    name: 'Public domain art from the Art Institute of Chicago Open Access collection'
+  }
+};
+---
+<BaseLayout title={title} description={description} schemas={[aboutSchema, breadcrumbSchema(crumbs)]}>
+  <div class="wrap py-8 sm:py-10">
+    <Breadcrumbs items={crumbs} />
+    <header class="mt-6 max-w-3xl border-b border-line pb-7">
+      <p class="eyebrow">About the archive</p>
+      <h1 class="display mt-3 text-[clamp(2.6rem,5.4vw,4.8rem)] text-ink">A public domain gallery, built with care.</h1>
+      <p class="mt-4 text-[14px] leading-relaxed text-stone">
+        This is an independent digital archive of {artworks.length.toLocaleString('en-US')} public domain artworks from the Art Institute of Chicago Open Access collection, with {artistGroupsWithPages.length} artist pages, {styleGroups.length} movement pages and six interior-design color collections.
+      </p>
+    </header>
+
+    <div class="prose-gallery mt-8">
+      <div class="not-prose border-l-2 border-terracotta bg-frame p-5">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-terracotta">Non-affiliation statement</p>
+        <p class="mt-2 text-[13px] leading-relaxed text-ink">{SITE.disclaimer}</p>
+        <p class="mt-2 text-[11px] leading-relaxed text-stone">
+          This site is independently operated and is not a product, service, or official publication of the Art Institute of Chicago. The museum does not review, endorse, or sponsor this archive.
+        </p>
+      </div>
+
+      <h2>Where the art comes from</h2>
+      <p>
+        Artwork images and metadata are retrieved from the Art Institute of Chicago's Open Access API at
+        <a href={SITE.apiUrl} target="_blank" rel="noopener">api.artic.edu</a>. The archive only includes records the museum marks as
+        <strong>public domain</strong> and that have a valid image identifier. Images are never downloaded into this repository or
+        re-hosted; they are rendered directly from the museum's official IIIF image service at
+        <span class="text-ink">www.artic.edu/iiif/2/…</span>.
+      </p>
+      <p>
+        The dataset is refreshed by a build-time script (<span class="text-ink">npm run fetch-data</span>) that requests only essential
+        fields: title, artist, date, medium, dimensions, origin, department, style, classification, subjects, dominant color,
+        image identifier, credit line and thumbnail dimensions. No image files are stored in the project.
+      </p>
+
+      <h2>What CC0 means</h2>
+      <p>
+        The Art Institute of Chicago releases public domain images and metadata under the
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal</a> dedication.
+        CC0 waives copyright and related rights to the fullest extent permitted by law. You can copy, print, modify, publish and sell
+        the artwork without asking permission or paying a fee. Attribution is not required, though it is a generous habit.
+      </p>
+      <ul>
+        <li><strong>Personal use:</strong> print for your home, office, gifts or classroom.</li>
+        <li><strong>Commercial use:</strong> CC0 permits it, including prints, book covers and product design.</li>
+        <li><strong>Good practice:</strong> credit the artist and the Art Institute of Chicago Open Access collection when you can.</li>
+        <li><strong>What CC0 does not cover:</strong> the museum's trademarks, logos, or third-party rights such as publicity or personality rights. Do not imply that the museum endorses your product.</li>
+      </ul>
+
+      <h2>How to print public domain art well</h2>
+      <ol class="my-4 list-decimal space-y-2 pl-5">
+        <li><strong>Start with the largest file you need.</strong> Use the high-resolution 1686 px download for a crisp A4 or 8 × 10 in print, or the full-size file for larger formats. Check the pixel dimensions shown on each artwork page.</li>
+        <li><strong>Match the crop to the frame.</strong> Note whether the work is landscape or portrait; the print-and-frame card on each page adapts to the artwork's orientation.</li>
+        <li><strong>Choose matte, acid-free paper.</strong> Archival matte fine-art inkjet paper absorbs detail and avoids glare under glass. Heavyweight cotton rag is a good upgrade.</li>
+        <li><strong>Leave a generous mat.</strong> A 2–4 inch mat in warm white or off-white gives the image room to breathe and keeps the print off the glass.</li>
+        <li><strong>Use soft, neutral light.</strong> Avoid direct sun. Warm 2700–3000 K bulbs flatter oil paintings; cooler light suits prints and photography.</li>
+        <li><strong>Print a small proof first.</strong> Screens and printers differ; a 5 × 7 test print reveals whether the file needs a touch of brightness or contrast.</li>
+      </ol>
+
+      <h2>How the archive is organized</h2>
+      <p>
+        Works are grouped by artist, museum style or movement, and dominant color. The color collections map the API's HSL color field
+        into six practical interior palettes: blue, green, gold and yellow, red and terracotta, earth neutrals, and monochrome.
+        These groupings are editorial aids, not art-historical judgments.
+      </p>
+      <p>
+        The initial harvest blends the museum's own relevance ranking with curated searches for major artists, movements, cultures
+        and media, then removes duplicate impressions and re-ranks the result. The exact dataset and scripts live in the project's
+        public repository.
+      </p>
+
+      <h2>Affiliate disclosure</h2>
+      <p>
+        Some artwork and color pages include links to Amazon for frames, paper and artist monographs. These are affiliate links using
+        the tag <strong>lizardbros-20</strong>. As an Amazon Associate, this site earns from qualifying purchases at no extra cost to
+        you. The archive itself is free and hosts no advertising beyond these clearly labeled editorial links. See the
+        <a href="/privacy/">privacy and disclosures page</a> for details.
+      </p>
+
+      <h2>Corrections & source code</h2>
+      <p>
+        The project is open source. Corrections to metadata display, accessibility issues and broken links are welcome via the
+        <a href="https://github.com/marsoix/Art-Institute-Chicago" target="_blank" rel="noopener">GitHub repository</a>.
+        For questions about an artwork's rights status, consult the Art Institute of Chicago's own record.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WorkRow from '../../components/WorkRow.astro';
+import {
+  styleGroups,
+  iiif,
+  collectionSchema,
+  breadcrumbSchema,
+  formatNumber,
+  type Group
+} from '../../lib/archive';
+
+export function getStaticPaths() {
+  return styleGroups.map((group) => ({
+    params: { slug: group.slug },
+    props: { group }
+  }));
+}
+
+interface Props {
+  group: Group;
+}
+const { group } = Astro.props;
+const path = `/style/${group.slug}/`;
+const title = `${group.name} Artworks in Public Domain — Open Access Gallery`;
+const description = `Explore ${group.works.length} public domain ${group.name} artworks from the Art Institute of Chicago Open Access collection. High-resolution images, museum metadata and free CC0 downloads.`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Movements', href: '/styles/' },
+  { label: group.name }
+];
+const artists = [...new Set(group.works.map((work) => work.artist_title).filter(Boolean))].slice(0, 8);
+const hero = group.works[0];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  image={iiif(hero.image_id, 1686)}
+  schemas={[collectionSchema({ name: title, description, path, works: group.works, about: group.name }), breadcrumbSchema(crumbs)]}
+>
+  <div class="wrap py-8 sm:py-10">
+    <Breadcrumbs items={crumbs} />
+    <header class="mt-6 border-b border-line pb-7">
+      <p class="eyebrow">Movement & style · Public domain</p>
+      <h1 class="display mt-3 text-[clamp(2.6rem,5.4vw,4.8rem)] text-ink">{group.name}</h1>
+      <p class="mt-3 max-w-2xl text-[13px] leading-relaxed text-stone">
+        {formatNumber(group.works.length)} public domain {group.works.length === 1 ? 'work' : 'works'} classified as {group.name} in the Art Institute of Chicago Open Access collection. All images are free to view, download, print and reuse under CC0.
+      </p>
+      {artists.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {artists.map((artist) => <span class="chip">{artist}</span>)}
+        </div>
+      )}
+    </header>
+
+    <ul class="work-list">
+      {group.works.map((artwork) => <WorkRow artwork={artwork} />)}
+    </ul>
+  </div>
+</BaseLayout>
