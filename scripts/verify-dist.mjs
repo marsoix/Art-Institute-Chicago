@@ -26,6 +26,8 @@ const decode = (value) => value
   .replace(/&amp;/g, '&');
 const artworkFiles = htmlFiles.filter((file) => file.includes('\\artwork\\') || file.includes('/artwork/'));
 const colorFiles = htmlFiles.filter((file) => file.includes('\\color\\') || file.includes('/color/'));
+const artistFiles = htmlFiles.filter((file) => file.includes('\\artist\\') || file.includes('/artist/'));
+const styleFiles = htmlFiles.filter((file) => file.includes('\\style\\') || file.includes('/style/'));
 const problems = [];
 const ldTypes = new Map();
 const titles = new Map();
@@ -35,6 +37,7 @@ let canonicalCount = 0;
 let ogImageCount = 0;
 let noRelated = 0;
 let iiiifChecks = 0;
+let shareBars = 0;
 
 const disclaimerParts = [
   'Independent Public Domain Digital Archive',
@@ -46,6 +49,7 @@ for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   const text = decode(html);
   const rel = file.replace(/\\/g, '/');
+  if (html.includes('data-share')) shareBars++;
   for (const part of disclaimerParts) {
     if (!text.includes(part)) problems.push(`${rel}: missing disclaimer part "${part}"`);
   }
@@ -102,6 +106,8 @@ for (const file of [...artworkFiles, ...colorFiles]) {
   const html = await readFile(file, 'utf8');
   if (!html.includes('data-share')) problems.push(`${file.replace(/\\/g, '/')}: missing share bar`);
 }
+const expectedShareBars = artworkFiles.length + artistFiles.length + styleFiles.length + colorFiles.length + 1;
+if (shareBars !== expectedShareBars) problems.push(`share bar on ${shareBars} pages, expected ${expectedShareBars}`);
 if (canonicalCount !== htmlFiles.length) problems.push(`canonical on ${canonicalCount}/${htmlFiles.length} pages`);
 if (ogImageCount !== htmlFiles.length) problems.push(`og:image on ${ogImageCount}/${htmlFiles.length} pages`);
 
@@ -153,6 +159,7 @@ console.log('OG images:       ', ogImageCount);
 console.log('Amazon tag links:', amazonLinks);
 console.log('IIIF variants:   ', iiiifChecks);
 console.log('Sitemap URLs:    ', sitemapUrls.length);
+console.log('Share bars:      ', shareBars);
 console.log('Search rows:     ', searchRows);
 console.log('Artwork pages without related works:', noRelated);
 console.log('Duplicate artwork titles:', duplicateTitles.length);

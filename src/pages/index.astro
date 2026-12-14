@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArtworkCard from '../components/ArtworkCard.astro';
+import ShareBar from '../components/ShareBar.astro';
 import {
   artworks,
   artistGroupsWithPages,
@@ -86,6 +87,7 @@ const initialCards = artworks.slice(0, 8);
             </div>
           ))}
         </dl>
+        <ShareBar />
       </div>
       <div class="grid grid-cols-5 gap-3 sm:gap-4">
         <figure class="col-span-5 border border-line bg-frame p-2">
@@ -408,4 +410,5 @@ const initialCards = artworks.slice(0, 8);
 
     if (rows.length) render();
   </script>
+  <script is:inline src="/site.js" defer></script>
 </BaseLayout>
