@@ -69,3 +69,46 @@ const viewButton = document.querySelector('[data-art-view]');
 if (viewButton) {
   viewButton.addEventListener('click', () => showPreview(previewUrl));
 }
+
+const shareBar = document.querySelector('[data-share]');
+if (shareBar) {
+  const pageUrl = document.querySelector('link[rel=canonical]')?.href || location.href;
+  const pageTitle = document.title;
+  const ogImage = document.querySelector('meta[property="og:image"]')?.content || '';
+  const shortTitle = pageTitle.slice(0, 140);
+  const shareLinks = {
+    pinterest: `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(pageUrl)}&media=${encodeURIComponent(ogImage)}&description=${encodeURIComponent(shortTitle)}`,
+    x: `https://x.com/intent/post?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(shortTitle)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`
+  };
+
+  for (const button of shareBar.querySelectorAll('[data-share-network]')) {
+    const network = button.dataset.shareNetwork;
+    if (network === 'instagram') {
+      button.addEventListener('click', async () => {
+        const label = button.textContent;
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: pageTitle, url: pageUrl });
+          } else {
+            await navigator.clipboard.writeText(pageUrl);
+            button.textContent = 'Link copied';
+            setTimeout(() => { button.textContent = label; }, 2200);
+          }
+        } catch {
+          button.textContent = 'Copy link';
+          setTimeout(() => { button.textContent = label; }, 2200);
+        }
+      });
+      continue;
+    }
+    if (!shareLinks[network]) continue;
+    const anchor = document.createElement('a');
+    anchor.className = button.className;
+    anchor.textContent = button.textContent;
+    anchor.href = shareLinks[network];
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
+    button.replaceWith(anchor);
+  }
+}

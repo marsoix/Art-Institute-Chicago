@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AmazonCard from '../../components/AmazonCard.astro';
+import ShareBar from '../../components/ShareBar.astro';
 import {
   artworks,
   artworkSlug,
@@ -111,6 +112,7 @@ const metaRows = [
           {artwork.date_display && <><span class="sep"> · </span>{artwork.date_display}</>}
           {artwork.style_title && <><span class="sep"> · </span><a href={styleHref ?? '/styles/'}>{artwork.style_title}</a></>}
         </p>
+        <ShareBar />
 
         <div class="mt-4 flex items-center gap-3 border border-line bg-frame p-2.5">
           <span class="art-color-swatch" style={`background:${colorHex}`}></span>
@@ -154,5 +156,5 @@ const metaRows = [
       </section>
     )}
   </article>
-  <script is:inline src="/download-artwork.js" defer></script>
+  <script is:inline src="/site.js" defer></script>
 </BaseLayout>

@@ -57,6 +57,10 @@ The API caps a single search at 1,000 results, so the script combines the museum
 
 Every page includes the non-affiliation disclaimer, a canonical URL, an Open Graph image, and relevant JSON-LD (`VisualArtwork`, `CollectionPage`, `BreadcrumbList`, `WebSite`, `AboutPage`, `WebPage`).
 
+## Sharing
+
+Artwork and color pages include share controls for **Pinterest, X, Facebook and Instagram**. Pinterest, X and Facebook links are constructed client-side from the canonical URL, page title and Open Graph image. Instagram uses the Web Share API when available; otherwise it copies the page link to the clipboard. No share action navigates to artic.edu.
+
 ## Images
 
 All images are rendered directly from the official Art Institute of Chicago IIIF service:

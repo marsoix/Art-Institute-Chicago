@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ArtworkCard from '../../components/ArtworkCard.astro';
 import AmazonCard from '../../components/AmazonCard.astro';
+import ShareBar from '../../components/ShareBar.astro';
 import {
   colorGroups,
   iiif,
@@ -61,6 +62,7 @@ const featured = works[0];
         <span class="chip">{palette.hex}</span>
         <span class="chip">CC0 public domain</span>
       </div>
+      <ShareBar />
     </header>
 
     <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_320px] lg:items-start">
@@ -75,4 +77,5 @@ const featured = works[0];
       </div>
     </div>
   </div>
+  <script is:inline src="/site.js" defer></script>
 </BaseLayout>

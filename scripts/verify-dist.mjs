@@ -98,6 +98,10 @@ for (const file of htmlFiles) {
 
 if (colorFiles.length !== 6) problems.push(`expected 6 color pages, found ${colorFiles.length}`);
 if (artworkFiles.length !== 2500) problems.push(`expected 2500 artwork pages, found ${artworkFiles.length}`);
+for (const file of [...artworkFiles, ...colorFiles]) {
+  const html = await readFile(file, 'utf8');
+  if (!html.includes('data-share')) problems.push(`${file.replace(/\\/g, '/')}: missing share bar`);
+}
 if (canonicalCount !== htmlFiles.length) problems.push(`canonical on ${canonicalCount}/${htmlFiles.length} pages`);
 if (ogImageCount !== htmlFiles.length) problems.push(`og:image on ${ogImageCount}/${htmlFiles.length} pages`);
 
@@ -132,11 +136,14 @@ if (searchRows !== 2500) problems.push(`search index has ${searchRows} rows, exp
 const robots = await readFile('dist/robots.txt', 'utf8');
 if (!robots.includes('Sitemap: https://artinstituteofchicago.online/sitemap-index.xml')) problems.push('robots.txt missing sitemap');
 
-const downloadScript = await readFile('dist/download-artwork.js', 'utf8');
-if (!downloadScript.includes('fetch(')) problems.push('download-artwork.js does not use fetch()');
-if (!downloadScript.includes('blob()')) problems.push('download-artwork.js does not create a Blob');
-if (downloadScript.includes('window.open')) problems.push('download-artwork.js still opens an external page');
-if (!downloadScript.includes('showPreview')) problems.push('download-artwork.js missing in-page preview fallback');
+const downloadScript = await readFile('dist/site.js', 'utf8');
+if (!downloadScript.includes('fetch(')) problems.push('site.js does not use fetch()');
+if (!downloadScript.includes('blob()')) problems.push('site.js does not create a Blob');
+if (downloadScript.includes('window.open')) problems.push('site.js still opens an external page');
+if (!downloadScript.includes('showPreview')) problems.push('site.js missing in-page preview fallback');
+for (const network of ['pinterest.com/pin/create', 'x.com/intent/post', 'facebook.com/sharer', 'navigator.share', 'clipboard.writeText']) {
+  if (!downloadScript.includes(network)) problems.push(`site.js missing share support: ${network}`);
+}
 
 console.log('HTML pages:      ', htmlFiles.length);
 console.log('Artwork pages:   ', artworkFiles.length);

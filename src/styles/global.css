@@ -237,6 +237,15 @@
   .art-modal-hint {
     @apply text-center text-[11px] text-stone;
   }
+  .share-bar {
+    @apply mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3 text-[9px] font-medium uppercase tracking-[0.12em] text-stone;
+  }
+  .share-label {
+    @apply font-semibold text-ink;
+  }
+  .share-link {
+    @apply cursor-pointer transition-colors hover:text-terracotta;
+  }
   .crumbs {
     @apply text-[9px] font-medium uppercase tracking-[0.12em] text-stone;
   }
