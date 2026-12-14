@@ -81,10 +81,11 @@ for (const file of htmlFiles) {
     const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '';
     titles.set(decode(title), (titles.get(decode(title)) ?? 0) + 1);
     if (!html.includes('related-block')) noRelated++;
-    for (const width of ['843,', '1686,', 'full']) {
+    for (const width of ['843,', '1686,']) {
       if (html.includes(`/full/${width}/0/default.jpg`)) iiiifChecks++;
       else problems.push(`${rel}: missing IIIF ${width}`);
     }
+    if (html.includes('/full/full/')) problems.push(`${rel}: contains blocked full/full IIIF link`);
     if (!/application\/ld\+json/.test(html)) problems.push(`${rel}: missing JSON-LD`);
   }
 }

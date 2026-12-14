@@ -81,7 +81,7 @@ const metaRows = [
     <div class="mt-5 grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
       <div>
         <figure class="art-figure">
-          <a href={iiif(artwork.image_id, 'full')} target="_blank" rel="noopener" class="block bg-[#F3F0EA]">
+          <a href={iiif(artwork.image_id, 1686)} target="_blank" rel="noopener" class="block bg-[#F3F0EA]">
             <img
               src={iiif(artwork.image_id, detailWidth)}
               width={detailWidth}
@@ -96,8 +96,8 @@ const metaRows = [
           </a>
         </figure>
         <div class="art-actions">
-          <a href={iiif(artwork.image_id, 1686)} target="_blank" rel="noopener" class="btn-solid">High-res JPG · 1686 px</a>
-          <a href={iiif(artwork.image_id, 'full')} target="_blank" rel="noopener" class="btn-line">Full-size JPG</a>
+          <a href={iiif(artwork.image_id, 1686)} target="_blank" rel="noopener" class="btn-solid">Download JPG · 1686 px</a>
+          <a href={iiif(artwork.image_id, 843)} target="_blank" rel="noopener" class="btn-line">Preview JPG · 843 px</a>
         </div>
       </div>
 
@@ -154,4 +154,5 @@ const metaRows = [
       </section>
     )}
   </article>
+  <script is:inline src="/download-artwork.js" defer></script>
 </BaseLayout>

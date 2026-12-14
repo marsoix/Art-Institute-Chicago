@@ -64,7 +64,8 @@ All images are rendered directly from the official Art Institute of Chicago IIIF
 - Card / thumbnail: `https://www.artic.edu/iiif/2/{image_id}/full/400,/0/default.jpg`
 - Detail view: `https://www.artic.edu/iiif/2/{image_id}/full/843,/0/default.jpg`
 - High-res download: `https://www.artic.edu/iiif/2/{image_id}/full/1686,/0/default.jpg`
-- Full-size download: `https://www.artic.edu/iiif/2/{image_id}/full/full/0/default.jpg`
+
+The unbounded `full/full` variant is **not** linked: the museum's IIIF server returns HTTP 403 for it even with a valid referer. 1686 px is the largest reliable download; 843 px is offered as a preview/backup. The 1686 button attempts a real `fetch`/blob download and falls back to opening the image when the browser cannot read it.
 
 Aspect ratios come from the API `thumbnail.width` / `thumbnail.height`, so cards and viewers reserve space and avoid layout shift.
 
