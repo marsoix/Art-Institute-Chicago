@@ -81,7 +81,7 @@ const metaRows = [
     <div class="mt-5 grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
       <div>
         <figure class="art-figure">
-          <a href={iiif(artwork.image_id, 1686)} target="_blank" rel="noopener" class="block bg-[#F3F0EA]">
+          <div class="block bg-[#F3F0EA]">
             <img
               src={iiif(artwork.image_id, detailWidth)}
               width={detailWidth}
@@ -93,11 +93,11 @@ const metaRows = [
               class="h-auto w-full object-contain"
               style={`aspect-ratio:${detailWidth}/${detailHeight}`}
             />
-          </a>
+          </div>
         </figure>
         <div class="art-actions">
-          <a href={iiif(artwork.image_id, 1686)} target="_blank" rel="noopener" class="btn-solid">Download JPG · 1686 px</a>
-          <a href={iiif(artwork.image_id, 843)} target="_blank" rel="noopener" class="btn-line">Preview JPG · 843 px</a>
+          <button type="button" class="btn-solid" data-art-download>Download High-Res JPG</button>
+          <button type="button" class="btn-line" data-art-view>View 843 px</button>
         </div>
       </div>
 

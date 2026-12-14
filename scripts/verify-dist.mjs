@@ -86,6 +86,12 @@ for (const file of htmlFiles) {
       else problems.push(`${rel}: missing IIIF ${width}`);
     }
     if (html.includes('/full/full/')) problems.push(`${rel}: contains blocked full/full IIIF link`);
+    if (/<a[^>]+href=["']?https:\/\/www\.artic\.edu\/iiif\//i.test(html)) {
+      problems.push(`${rel}: external artic.edu IIIF anchor`);
+    }
+    if (!html.includes('data-art-download') || !html.includes('data-art-view')) {
+      problems.push(`${rel}: missing in-page download/view buttons`);
+    }
     if (!/application\/ld\+json/.test(html)) problems.push(`${rel}: missing JSON-LD`);
   }
 }
@@ -125,6 +131,12 @@ if (searchRows !== 2500) problems.push(`search index has ${searchRows} rows, exp
 
 const robots = await readFile('dist/robots.txt', 'utf8');
 if (!robots.includes('Sitemap: https://artinstituteofchicago.online/sitemap-index.xml')) problems.push('robots.txt missing sitemap');
+
+const downloadScript = await readFile('dist/download-artwork.js', 'utf8');
+if (!downloadScript.includes('fetch(')) problems.push('download-artwork.js does not use fetch()');
+if (!downloadScript.includes('blob()')) problems.push('download-artwork.js does not create a Blob');
+if (downloadScript.includes('window.open')) problems.push('download-artwork.js still opens an external page');
+if (!downloadScript.includes('showPreview')) problems.push('download-artwork.js missing in-page preview fallback');
 
 console.log('HTML pages:      ', htmlFiles.length);
 console.log('Artwork pages:   ', artworkFiles.length);

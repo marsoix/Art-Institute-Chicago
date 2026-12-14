@@ -55,10 +55,10 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
   }
   .btn-solid {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-terracotta;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-terracotta disabled:cursor-wait disabled:opacity-60;
   }
   .btn-line {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-frame px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-frame px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink;
   }
   .frame-card {
     @apply border border-line bg-frame;
@@ -218,6 +218,24 @@
   }
   .related-meta {
     @apply shrink-0 text-[9px] text-stone;
+  }
+  .art-modal {
+    @apply m-auto max-h-[92vh] w-[94vw] max-w-5xl border border-line bg-gallery p-0 text-ink;
+  }
+  .art-modal::backdrop {
+    background: rgba(17, 24, 39, 0.72);
+  }
+  .art-modal-inner {
+    @apply relative flex max-h-[92vh] flex-col items-center gap-3 p-3 sm:p-4;
+  }
+  .art-modal-img {
+    @apply max-h-[80vh] w-auto max-w-full object-contain;
+  }
+  .art-modal-close {
+    @apply absolute right-2 top-2 z-10 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-ink text-lg leading-none text-white hover:bg-terracotta;
+  }
+  .art-modal-hint {
+    @apply text-center text-[11px] text-stone;
   }
   .crumbs {
     @apply text-[9px] font-medium uppercase tracking-[0.12em] text-stone;
