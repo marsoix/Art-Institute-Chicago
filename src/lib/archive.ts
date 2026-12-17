@@ -331,16 +331,28 @@ export function absoluteUrl(path: string): string {
 export function artworkSeoTitle(artwork: Artwork): string {
   const artist = artwork.artist_title ?? 'Unknown Artist';
   const date = artwork.date_display ? ` (${artwork.date_display})` : '';
-  return `${artwork.title} by ${artist}${date} — High-Res Public Domain Download & History`;
+  return `${artwork.title} by ${artist}${date} — Public Domain / Open Access High-Res Download`;
 }
 
 export function artworkDescription(artwork: Artwork): string {
-  const bits = [
-    `${artwork.title}${artwork.artist_title ? ` by ${artwork.artist_title}` : ''}${artwork.date_display ? `, ${artwork.date_display}` : ''}.`,
-    artwork.medium_display ? `${artwork.medium_display}.` : '',
-    'Public domain (CC0) high-resolution image and museum metadata from the Art Institute of Chicago Open Access collection.'
-  ];
-  return bits.filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 158);
+  const label = 'Public Domain / Open Access (CC0) high-resolution image from the Art Institute of Chicago.';
+  const max = 158;
+  const budget = max - label.length - 1;
+  const artist = artwork.artist_title ? ` by ${artwork.artist_title}` : '';
+  const date = artwork.date_display ? `, ${artwork.date_display}` : '';
+
+  // Keep the title, artist and license label visible; trim the title first and add the date only if it fits.
+  let context = artwork.title;
+  if (artist) {
+    const roomForTitle = budget - artist.length - 1;
+    context = roomForTitle >= 12 ? truncate(context, roomForTitle) : truncate(context, Math.floor(budget / 2));
+    context += artist.length <= budget - context.length ? artist : truncate(artist, Math.max(6, budget - context.length));
+  }
+  if (date && context.length + date.length <= budget) context += date;
+
+  const needsPeriod = !/[.!?…]$/.test(context);
+  context = truncate(context, needsPeriod ? budget - 1 : budget);
+  return `${needsPeriod ? `${context}.` : context} ${label}`;
 }
 
 export function jsonLd(schema: unknown): string {
@@ -396,6 +408,10 @@ export function artworkSchema(artwork: Artwork) {
     url: absoluteUrl(artworkPath(artwork)),
     image: iiif(artwork.image_id, 1686),
     license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    copyrightNotice: 'Public domain (CC0). Source: Art Institute of Chicago Open Access.',
+    creditText: artwork.credit_line ?? 'Art Institute of Chicago Open Access',
+    provider: { '@type': 'Organization', name: 'Art Institute of Chicago', url: SITE.museumUrl },
+    isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
     artMedium: artwork.medium_display ?? undefined,
     dateCreated: artwork.date_display ?? undefined
   };

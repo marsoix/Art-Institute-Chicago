@@ -5,7 +5,7 @@ import { breadcrumbSchema } from '../lib/archive';
 import { SITE } from '../lib/site';
 
 const title = 'Privacy, Cookies & Affiliate Disclosures — Art Institute of Chicago .online';
-const description = 'Privacy policy for the independent Art Institute of Chicago public domain archive: no accounts, no analytics, no tracking cookies. Includes Amazon Associates and third-party service disclosures.';
+const description = 'Privacy policy for the independent Art Institute of Chicago public domain archive: no accounts, no analytics, no first-party tracking cookies. Includes Amazon Associates, advertising and third-party service disclosures.';
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Privacy' }
@@ -17,7 +17,7 @@ const privacySchema = {
   description,
   url: `${SITE.url}/privacy/`,
   isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
-  dateModified: '2026-12-14'
+  dateModified: '2026-12-17'
 };
 ---
 <BaseLayout title={title} description={description} schemas={[privacySchema, breadcrumbSchema(crumbs)]}>
@@ -26,15 +26,15 @@ const privacySchema = {
     <header class="mt-6 max-w-3xl border-b border-line pb-7">
       <p class="eyebrow">Privacy & disclosures</p>
       <h1 class="display mt-3 text-[clamp(2.6rem,5.4vw,4.8rem)] text-ink">Plain-language privacy.</h1>
-      <p class="mt-4 text-[13px] leading-relaxed text-stone">Last updated December 14, 2026. This is a static archive: no accounts, no analytics and no tracking cookies are set by this site.</p>
+      <p class="mt-4 text-[13px] leading-relaxed text-stone">Last updated December 17, 2026. This is a static archive: no accounts, no analytics and no first-party tracking cookies.</p>
     </header>
 
     <div class="prose-gallery mt-8">
       <h2>What this site collects</h2>
       <p>
         Nothing directly. There are no forms, comments, accounts, newsletters or payment flows. Search and filters run entirely in your
-        browser; the query is stored in the page URL so you can share it, not on a server. This site does not use analytics or advertising
-        pixels.
+        browser; the query is stored in the page URL so you can share it, not on a server. This site does not use analytics or first-party
+        advertising pixels. Third-party advertising, if shown, is described below.
       </p>
       <p>
         The site is hosted on a static hosting provider, which may keep standard server logs (IP address, browser type, requested page,
@@ -52,8 +52,23 @@ const privacySchema = {
 
       <h2>Cookies and local storage</h2>
       <p>
-        This site sets no cookies and uses no local storage. Your browser may keep the search URL in its history. Third parties such as
-        Amazon or Google may set their own cookies after you follow a link, under their own policies.
+        This site sets no first-party cookies and uses no local storage. Your browser may keep the search URL in its history. Third parties
+        such as Google Fonts, the museum's image server, Amazon, or advertising partners may set their own cookies after you request their
+        content or follow a link, under their own policies.
+      </p>
+
+      <h2>Advertising and third-party cookies</h2>
+      <p>
+        This archive is free to use and may display advertising served by Google AdSense or other third-party vendors. If advertising is
+        shown, Google and its partners may use cookies, including the DoubleClick cookie, to serve ads based on your prior visits to this
+        or other websites. These cookies are controlled by the advertising vendors, not by this archive.
+      </p>
+      <p>
+        You can opt out of personalized advertising in
+        <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a> or at
+        <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Where required by law, a consent
+        message is shown before non-essential cookies are set; visitors in the EEA, UK or Switzerland can change or withdraw consent at any
+        time through that message. Opting out does not make the site unavailable.
       </p>
 
       <h2>Amazon Associates disclosure</h2>
@@ -83,7 +98,7 @@ const privacySchema = {
 
       <h2>Contact</h2>
       <p>
-        For privacy questions or corrections, use the issue tracker at
+        For privacy questions or corrections, use the <a href="/contact/">contact page</a> or the issue tracker at
         <a href="https://github.com/marsoix/Art-Institute-Chicago" target="_blank" rel="noopener">github.com/marsoix/Art-Institute-Chicago</a>.
       </p>
     </div>

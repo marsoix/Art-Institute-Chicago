@@ -60,8 +60,8 @@ const stats = [
 const initialCards = artworks.slice(0, 8);
 ---
 <BaseLayout
-  title="Art Institute of Chicago Open Access — 2,500 Public Domain Masterpieces"
-  description="Explore 2,500 public domain artworks from the Art Institute of Chicago Open Access collection. Search by title or artist, filter by movement, department or dominant color, and download high-resolution images."
+  title="Art Institute of Chicago Online Collection — Open Access & Public Domain Art"
+  description="Art Institute of Chicago Open Access image library: 2,500 public domain artworks with fast search, artist and color browsing, and free high-res downloads."
   schemas={[websiteSchema, homeCollection]}
 >
   <section class="wrap pt-10 pb-14 sm:pt-16">
@@ -69,10 +69,10 @@ const initialCards = artworks.slice(0, 8);
       <div>
         <p class="eyebrow">Open Access Masterpieces Explorer</p>
         <h1 class="display mt-4 text-[clamp(2.9rem,6.2vw,5.4rem)] text-ink">
-          The museum, <em class="font-normal italic text-terracotta">open</em> to everyone.
+          Art Institute of Chicago <em class="font-normal italic text-terracotta">Online Collection</em>
         </h1>
         <p class="lede mt-5 max-w-xl">
-          An independent archive of {formatNumber(artworks.length)} public domain artworks from the Art Institute of Chicago's Open Access collection. Search the collection, follow an artist, or build a gallery wall by color.
+          An independent open access image library of {formatNumber(artworks.length)} public domain artworks from the Art Institute of Chicago. Search the online collection, follow an artist, or build a gallery wall by color.
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
           <a href="#collection" class="btn-solid">Search the collection</a>
@@ -307,6 +307,38 @@ const initialCards = artworks.slice(0, 8);
         <a href="/about/" class="btn-solid">Read the CC0 guide</a>
         <a href="/privacy/" class="btn-line">Privacy & disclosures</a>
       </div>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-3">
+      <article>
+        <h2 class="display text-2xl sm:text-3xl">What Open Access & public domain mean</h2>
+        <p class="mt-3 text-[13px] leading-relaxed text-stone">
+          The Art Institute of Chicago releases public domain artwork images and metadata through its Open Access program under the
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" class="text-terracotta underline decoration-line underline-offset-4 hover:decoration-terracotta">CC0 1.0 Universal</a>
+          dedication. CC0 waives copyright and related rights as fully as the law allows, so the images can be copied, printed,
+          modified and published without permission or a fee. This site is an independent archive that indexes only records the museum
+          marks as public domain and that include a valid image.
+        </p>
+      </article>
+      <article>
+        <h2 class="display text-2xl sm:text-3xl">How to search & download high-resolution images</h2>
+        <p class="mt-3 text-[13px] leading-relaxed text-stone">
+          Use the instant search to find a work by title or artist, then narrow the results by movement, department or dominant color.
+          Every result opens a detail page with the museum record, an 843 px preview and a <strong class="font-semibold text-ink">Download High-Res JPG</strong>
+          button. The 1686 px IIIF file is the practical maximum the museum's image server allows; there is no account, paywall or
+          download limit.
+        </p>
+      </article>
+      <article>
+        <h2 class="display text-2xl sm:text-3xl">What you can do with the artworks</h2>
+        <p class="mt-3 text-[13px] leading-relaxed text-stone">
+          Print the works for your home, office or classroom, use them in books and products, or remix them into new designs. CC0 does
+          not require attribution, but crediting the artist and the Art Institute of Chicago Open Access collection is good practice.
+          The license does not cover the museum's trademarks or third-party publicity rights, so do not imply that the museum endorses
+          your project. Read the <a href="/about/" class="text-terracotta underline decoration-line underline-offset-4 hover:decoration-terracotta">CC0 printing guide</a>
+          and <a href="/terms/" class="text-terracotta underline decoration-line underline-offset-4 hover:decoration-terracotta">terms of use</a> for details.
+        </p>
+      </article>
     </div>
   </section>
 

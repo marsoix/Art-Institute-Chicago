@@ -15,7 +15,9 @@ interface Props {
 }
 
 const { title, description, image, type = 'website', noindex = false, schemas = [] } = Astro.props;
+// Canonical URLs are always absolute and never include query parameters or fragments.
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const metaDescription = truncate(description, 158);
 const fallbackArtwork = heroWorks(1)[0];
 const ogImage = image ?? iiif(fallbackArtwork.image_id, 843);
 ---
@@ -25,11 +27,22 @@ const ogImage = image ?? iiif(fallbackArtwork.image_id, 843);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={truncate(description, 158)} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <meta name="author" content={SITE.name} />
     <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     {schemas.map((schema) => (

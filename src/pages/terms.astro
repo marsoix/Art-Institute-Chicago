@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbSchema } from '../lib/archive';
+import { SITE } from '../lib/site';
+
+const title = 'Terms of Use — Art Institute of Chicago .online';
+const description = 'Terms of use for the independent Art Institute of Chicago public domain archive: CC0 artwork and metadata, acceptable use, no warranty, external links, affiliate and advertising disclosures.';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Terms' }
+];
+const termsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: `${SITE.url}/terms/`,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  dateModified: '2026-12-17'
+};
+---
+<BaseLayout title={title} description={description} schemas={[termsSchema, breadcrumbSchema(crumbs)]}>
+  <div class="wrap py-8 sm:py-10">
+    <Breadcrumbs items={crumbs} />
+    <header class="mt-6 max-w-3xl border-b border-line pb-7">
+      <p class="eyebrow">Terms of use</p>
+      <h1 class="display mt-3 text-[clamp(2.6rem,5.4vw,4.8rem)] text-ink">The short version.</h1>
+      <p class="mt-4 text-[13px] leading-relaxed text-stone">
+        Last updated December 17, 2026. By using this archive you agree to these terms. The artworks are public domain; this site's own
+        content and code are not.
+      </p>
+    </header>
+
+    <div class="prose-gallery mt-8">
+      <div class="not-prose border-l-2 border-terracotta bg-frame p-5">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-terracotta">Independent archive</p>
+        <p class="mt-2 text-[13px] leading-relaxed text-ink">{SITE.disclaimer}</p>
+        <p class="mt-2 text-[11px] leading-relaxed text-stone">
+          This is an independent explorer built on the museum's public CC0 Open Access API. It is not the official website of the Art
+          Institute of Chicago, and the museum does not endorse or sponsor it.
+        </p>
+      </div>
+
+      <h2>Artwork images and metadata</h2>
+      <p>
+        Artwork images and the associated museum metadata come from the Art Institute of Chicago's Open Access program and are released
+        under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal</a>. This
+        archive claims no ownership over them. You may copy, print, modify and publish them without asking permission. Attribution is not
+        required, but crediting the artist and the museum is good practice.
+      </p>
+
+      <h2>This site's content and code</h2>
+      <p>
+        The editorial writing, layouts, search interface and source code are the work of this project's maintainers. You may link to any
+        page freely. Please do not bulk-scrape the site, republish it wholesale, or present it as your own archive. The project repository
+        contains the code and the applicable license terms.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <ul>
+        <li>Do not use the site to break the law or infringe third-party rights.</li>
+        <li>Do not attempt to disrupt, overload or gain unauthorized access to the hosting infrastructure.</li>
+        <li>Do not imply that the Art Institute of Chicago or this archive endorses your product or service.</li>
+        <li>Respect publicity, trademark and personality rights when reusing an artwork commercially; CC0 does not waive those.</li>
+      </ul>
+
+      <h2>No warranty</h2>
+      <p>
+        The archive is provided “as is” and “as available,” without warranties of any kind, express or implied. Metadata may contain
+        errors inherited from the source API, images may become unavailable, and links may change. The maintainers are not liable for any
+        loss arising from use of the site or of the public domain files.
+      </p>
+
+      <h2>External links, affiliates and advertising</h2>
+      <p>
+        Pages link to the museum, Amazon and other third-party sites. Those sites have their own terms and privacy policies. Amazon links use
+        the affiliate tag <strong>lizardbros-20</strong>: as an Amazon Associate, this site earns from qualifying purchases at no extra cost
+        to you. The site may also display third-party advertising; cookies and consent choices for advertising are described on the
+        <a href="/privacy/">privacy page</a>.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>
+        There are no accounts, forms or first-party tracking cookies. Read the <a href="/privacy/">privacy and disclosures page</a> for the
+        full details on cookies, advertising and third-party requests.
+      </p>
+
+      <h2>Changes and contact</h2>
+      <p>
+        These terms may be updated as the archive changes; the date at the top reflects the latest revision. For corrections, rights
+        concerns or questions, use the <a href="/contact/">contact page</a> or the
+        <a href="https://github.com/marsoix/Art-Institute-Chicago" target="_blank" rel="noopener">GitHub repository</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

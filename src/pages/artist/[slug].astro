@@ -24,8 +24,8 @@ interface Props {
 }
 const { group } = Astro.props;
 const path = `/artist/${group.slug}/`;
-const title = `${group.name} Paintings & Artworks at Art Institute of Chicago (Public Domain)`;
-const description = `Browse ${group.works.length} public domain ${group.works.length === 1 ? 'work' : 'works'} by ${group.name} from the Art Institute of Chicago Open Access collection, with high-resolution images and free CC0 downloads.`;
+const title = `${group.name} Artworks — Public Domain / Open Access at the Art Institute of Chicago`;
+const description = `Browse ${group.works.length} Public Domain / Open Access ${group.works.length === 1 ? 'work' : 'works'} by ${group.name} from the Art Institute of Chicago online collection, with high-resolution images and free CC0 downloads.`;
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Artists', href: '/artists/' },
@@ -44,10 +44,10 @@ const hero = group.works[0];
   <div class="wrap py-8 sm:py-10">
     <Breadcrumbs items={crumbs} />
     <header class="mt-6 border-b border-line pb-7">
-      <p class="eyebrow">Artist archive · Public domain</p>
+      <p class="eyebrow">Artist archive · Public Domain / Open Access</p>
       <h1 class="display mt-3 text-[clamp(2.6rem,5.4vw,4.8rem)] text-ink">{group.name}</h1>
       <p class="mt-3 max-w-2xl text-[13px] leading-relaxed text-stone">
-        {formatNumber(group.works.length)} public domain {group.works.length === 1 ? 'work' : 'works'} by {group.name} in the Art Institute of Chicago Open Access collection. Every image is free to view, download, print and reuse under CC0.
+        {formatNumber(group.works.length)} Public Domain / Open Access {group.works.length === 1 ? 'work' : 'works'} by {group.name} in the Art Institute of Chicago online collection. Every image is free to view, download, print and reuse under CC0.
       </p>
       {styles.length > 0 && (
         <div class="mt-4 flex flex-wrap gap-1.5">
